@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="980" viewBox="0 0 1400 980" role="img" aria-labelledby="title desc">
+  <title id="title">Expense Approval System UML Class Diagram</title>
+  <desc id="desc">Class relationships for the expense approval system.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#475569"/>
+    </marker>
+    <marker id="diamond" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,6 L6,0 L12,6 L6,12 Z" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+    <style>
+      .canvas { fill: #f8fafc; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2; }
+      .core { fill: #eff6ff; stroke: #2563eb; }
+      .rule { fill: #f0fdf4; stroke: #16a34a; }
+      .enum { fill: #fff7ed; stroke: #ea580c; }
+      .title { font: 700 18px Arial, sans-serif; fill: #0f172a; }
+      .stereo { font: 600 12px Arial, sans-serif; fill: #475569; }
+      .text { font: 13px Consolas, monospace; fill: #1e293b; }
+      .label { font: 12px Arial, sans-serif; fill: #334155; }
+      .relation { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+      .composition { stroke: #475569; stroke-width: 1.8; fill: none; marker-start: url(#diamond); marker-end: url(#arrow); }
+      .inherit { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="canvas" width="1400" height="980"/>
+  <text x="700" y="34" text-anchor="middle" class="title" style="font-size:24px">Expense Approval System</text>
+
+  <!-- Application and service -->
+  <g transform="translate(45 80)">
+    <rect class="box core" width="300" height="180" rx="4"/>
+    <text x="150" y="25" text-anchor="middle" class="stereo">&lt;&lt;application&gt;&gt;</text>
+    <text x="150" y="51" text-anchor="middle" class="title">App</text>
+    <line x1="0" y1="65" x2="300" y2="65" stroke="#334155"/>
+    <text x="14" y="90" class="text">+ main(args)</text>
+    <text x="14" y="113" class="text">- printClaimCreated(claim)</text>
+    <text x="14" y="136" class="text">- decide(system, ...)</text>
+    <text x="14" y="159" class="text">- printStatus(claim)</text>
+  </g>
+
+  <g transform="translate(430 70)">
+    <rect class="box core" width="500" height="290" rx="4"/>
+    <text x="250" y="30" text-anchor="middle" class="title">ExpenseApprovalSystem</text>
+    <line x1="0" y1="47" x2="500" y2="47" stroke="#334155"/>
+    <text x="14" y="72" class="text">- employees: Map&lt;String, Employee&gt;</text>
+    <text x="14" y="95" class="text">- claims: Map&lt;String, Claim&gt;</text>
+    <text x="14" y="118" class="text">- routingRules: List&lt;RoutingRule&gt;</text>
+    <line x1="0" y1="132" x2="500" y2="132" stroke="#334155"/>
+    <text x="14" y="157" class="text">+ ADD_EMP(...)</text>
+    <text x="14" y="180" class="text">+ CLAIM(...)</text>
+    <text x="14" y="203" class="text">+ APPROVE(...)</text>
+    <text x="14" y="226" class="text">+ REJECT(...)</text>
+    <text x="14" y="249" class="text">+ STATUS(...)</text>
+    <text x="14" y="272" class="text">- decide(...)</text>
+  </g>
+
+  <!-- Domain objects -->
+  <g transform="translate(130 430)">
+    <rect class="box" width="300" height="220" rx="4"/>
+    <text x="150" y="30" text-anchor="middle" class="title">Employee</text>
+    <line x1="0" y1="47" x2="300" y2="47" stroke="#334155"/>
+    <text x="14" y="73" class="text">- id: String</text>
+    <text x="14" y="96" class="text">- name: String</text>
+    <text x="14" y="119" class="text">- managerId: String</text>
+    <text x="14" y="142" class="text">- role: Role</text>
+    <line x1="0" y1="156" x2="300" y2="156" stroke="#334155"/>
+    <text x="14" y="184" class="text">+ getId()</text>
+    <text x="14" y="207" class="text">+ getManagerId()</text>
+  </g>
+
+  <g transform="translate(540 430)">
+    <rect class="box" width="360" height="250" rx="4"/>
+    <text x="180" y="30" text-anchor="middle" class="title">Claim</text>
+    <line x1="0" y1="47" x2="360" y2="47" stroke="#334155"/>
+    <text x="14" y="73" class="text">- claimId: String</text>
+    <text x="14" y="96" class="text">- employeeId: String</text>
+    <text x="14" y="119" class="text">- amount: double</text>
+    <text x="14" y="142" class="text">- category: Category</text>
+    <text x="14" y="165" class="text">- status: ClaimStatus</text>
+    <text x="14" y="188" class="text">- approvalSteps: List</text>
+    <line x1="0" y1="202" x2="360" y2="202" stroke="#334155"/>
+    <text x="14" y="227" class="text">+ getNextPendingStep()</text>
+  </g>
+
+  <g transform="translate(1010 430)">
+    <rect class="box" width="300" height="190" rx="4"/>
+    <text x="150" y="30" text-anchor="middle" class="title">ApprovalStep</text>
+    <line x1="0" y1="47" x2="300" y2="47" stroke="#334155"/>
+    <text x="14" y="75" class="text">- approverId: String</text>
+    <text x="14" y="98" class="text">- status: ApprovalStepStatus</text>
+    <line x1="0" y1="113" x2="300" y2="113" stroke="#334155"/>
+    <text x="14" y="141" class="text">+ getApproverId()</text>
+    <text x="14" y="164" class="text">+ setStatus(status)</text>
+  </g>
+
+  <!-- Rules -->
+  <g transform="translate(410 760)">
+    <rect class="box rule" width="300" height="150" rx="4"/>
+    <text x="150" y="28" text-anchor="middle" class="stereo">&lt;&lt;interface&gt;&gt;</text>
+    <text x="150" y="53" text-anchor="middle" class="title">RoutingRule</text>
+    <line x1="0" y1="68" x2="300" y2="68" stroke="#334155"/>
+    <text x="14" y="96" class="text">+ matches(amount)</text>
+    <text x="14" y="119" class="text">+ buildApprovalChain(...)</text>
+  </g>
+
+  <g transform="translate(50 760)">
+    <rect class="box rule" width="290" height="125" rx="4"/>
+    <text x="145" y="30" text-anchor="middle" class="title">AutoApprovalRule</text>
+    <line x1="0" y1="47" x2="290" y2="47" stroke="#334155"/>
+    <text x="14" y="76" class="text">amount &lt;= 1000</text>
+    <text x="14" y="99" class="text">chain: empty</text>
+  </g>
+
+  <g transform="translate(750 760)">
+    <rect class="box rule" width="290" height="125" rx="4"/>
+    <text x="145" y="30" text-anchor="middle" class="title">ManagerApprovalRule</text>
+    <line x1="0" y1="47" x2="290" y2="47" stroke="#334155"/>
+    <text x="14" y="76" class="text">amount &lt;= 10000</text>
+    <text x="14" y="99" class="text">chain: manager</text>
+  </g>
+
+  <g transform="translate(1080 760)">
+    <rect class="box rule" width="290" height="125" rx="4"/>
+    <text x="145" y="30" text-anchor="middle" class="title">SeniorManagerApprovalRule</text>
+    <line x1="0" y1="47" x2="290" y2="47" stroke="#334155"/>
+    <text x="14" y="76" class="text">amount &gt; 10000</text>
+    <text x="14" y="99" class="text">chain: manager + senior</text>
+  </g>
+
+  <!-- Enums -->
+  <g transform="translate(1030 70)">
+    <rect class="box enum" width="300" height="120" rx="4"/>
+    <text x="150" y="27" text-anchor="middle" class="stereo">&lt;&lt;enumeration&gt;&gt;</text>
+    <text x="150" y="51" text-anchor="middle" class="title">ClaimStatus</text>
+    <line x1="0" y1="64" x2="300" y2="64" stroke="#334155"/>
+    <text x="14" y="88" class="text">CREATED | APPROVED | REJECTED</text>
+  </g>
+
+  <!-- Relationships -->
+  <path class="relation" d="M345 170 L430 170"/>
+  <text x="360" y="158" class="label">uses</text>
+  <path class="relation" d="M575 360 L320 430"/>
+  <text x="390" y="390" class="label">stores</text>
+  <path class="relation" d="M680 360 L700 430"/>
+  <text x="710" y="397" class="label">stores</text>
+  <path class="composition" d="M900 555 L1010 525"/>
+  <text x="915" y="510" class="label">contains ordered steps</text>
+  <path class="relation" d="M280 540 C360 610 440 600 540 555"/>
+  <text x="350" y="625" class="label">employeeId</text>
+  <path class="relation" d="M280 470 C245 370 185 350 210 430"/>
+  <text x="185" y="375" class="label">managerId</text>
+  <path class="relation" d="M680 680 L560 760"/>
+  <text x="590" y="720" class="label">evaluates in order</text>
+  <path class="inherit" d="M195 760 L500 910"/>
+  <path class="inherit" d="M895 760 L610 910"/>
+  <path class="inherit" d="M1225 760 L650 910"/>
+  <path class="relation" d="M1030 155 L900 180"/>
+  <text x="945" y="145" class="label">status</text>
+
+  <text x="700" y="950" text-anchor="middle" class="label">Solid diamond = composition | Hollow arrow = inheritance | Arrow = dependency/association</text>
+</svg>
